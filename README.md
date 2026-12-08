@@ -1,44 +1,23 @@
+## HAY Cafe POS & Ordering System — Summary Flowchart
+
+```mermaid
 flowchart TD
-    Start([Start: main]) --> Init["Initialize Data Structures: PriorityQueue, ActiveList, UndoStack, Binary Tree & 3x3 Grid"]
-
-    Init --> Menu["Display Menu (1-8) and Read User Choice"]
+    Start([Start: main]) --> Init["Initialize Data Structures<br/>PriorityQueue, ActiveList, UndoStack,<br/>Binary Tree & 3x3 Grid"]
+    
+    Init --> Menu["Display Menu (1-8)<br/>Read User Choice"]
     Menu --> Switch{Action Type?}
-
-    Switch -->|"1. Ingest Order"| Ingest["Validate ID and Apply 20% PWD/Senior Discount"]
-    Ingest --> Enqueue["Enqueue Order into PriorityQueue (Urgency + FIFO)"]
-    Enqueue --> Menu
-
-    Switch -->|"2. Process Order"| Process["Dequeue Highest Priority Order"]
-    Process --> Active["Add Order to ActiveList"]
-    Active --> Grid["Update 3x3 Grid"]
-    Grid --> UndoPush["Push Action to UndoStack"]
-    UndoPush --> Menu
-
-    Switch -->|"3. Undo"| Undo["Reverse Last Action Using UndoStack"]
-    Undo --> Menu
-
-    Switch -->|"4. Merge Sort"| Sort["Sort Order Records Using Merge Sort"]
-    Sort --> Menu
-
-    Switch -->|"4. Binary Search"| Search["Find Specific Order Using Binary Search"]
-    Search --> Menu
-
-    Switch -->|"5. Binary Tree"| Tree["Perform Inorder Traversal"]
-    Tree --> Preorder["Perform Preorder Traversal"]
-    Preorder --> Postorder["Perform Postorder Traversal"]
-    Postorder --> Menu
-
-    Switch -->|"6. Exit"| Exit["Exit Program"]
-    Exit --> Dashboard["Print Executive Dashboard"]
-    Dashboard --> Export["Export SQL: hay_cafe_export.sql"]
-    Export --> Cleanup["Free All Dynamic Memory and Verify g_allocs == 0"]
+    
+    Switch -->|"1: Ingest Order"| Ingest["Validate ID & Apply 20% Discount (PWD/Senior)<br/>Enqueue into PriorityQueue (Urgency + FIFO)"]
+    Switch -->|"2: Process Order"| Process["Dequeue Highest Priority -> Add to ActiveList<br/>Update 3x3 Grid -> Push to UndoStack"]
+    Switch -->|"3: Undo / 8: Remove"| Manage["UndoStack: Reverse Last Action<br/>or Remove Completed Order from ActiveList"]
+    Switch -->|"4, 5, 7: View & Analyze"| View["• Option 4: Merge Sort & Binary Search<br/>• Option 5: Binary Tree Traversals<br/>• Option 7: Display Queue & ActiveList"]
+    
+    Ingest --> Menu
+    Process --> Menu
+    Manage --> Menu
+    View --> Menu
+    
+    Switch -->|"6 or EOF: Exit"| Exit["Print Executive Dashboard<br/>Export SQL (hay_cafe_export.sql)"]
+    Exit --> Cleanup["Free All Dynamic Memory (delete)<br/>Verify Zero Memory Leaks (g_allocs == 0)"]
     Cleanup --> EndNode([End Program])
-
-    Switch -->|"7. Display PriorityQueue"| Queue["Display PriorityQueue"]
-    Queue --> Menu
-
-    Switch -->|"7. Display ActiveList"| DisplayActive["Display ActiveList"]
-    DisplayActive --> Menu
-
-    Switch -->|"8. Remove Completed Order"| Remove["Remove Completed Order from ActiveList"]
-    Remove --> Menu
+```
